@@ -19,12 +19,16 @@ protected:
   bool debug;
 
   void read_input_lines(std::function<void(std::string line)> fn) {
+    read_input_chunks('\n', fn);
+  }
+
+  void read_input_chunks(char sep, std::function<void(std::string chunk)> fn) {
     std::ifstream strm(input_path);
     if (!strm.good()) {
       fprintf(stderr, "ERROR: %s does not exist\n", input_path);
       exit(1);
     }
-    for (std::string line; std::getline(strm, line);) {
+    for (std::string line; std::getline(strm, line, sep);) {
       fn(line);
     }
   }
